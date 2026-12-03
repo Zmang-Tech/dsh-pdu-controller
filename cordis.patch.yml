@@ -1,0 +1,5 @@
+# dsh-pdu-controller bundle: the row loads the Host half (routes + agent tool);
+# `dsh.client` in package.json makes the Web app load client.js.
+- insert:
+    - id: pdu-controller
+      name: dsh-pdu-controller

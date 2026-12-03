@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Build plugin zip
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          folder="dsh-pdu-controller-$version"
+          mkdir -p "dist/$folder"
+          cp -R index.js client.js lib locale images cordis.patch.yml icon.svg \
+            README.md README.zh-CN.md CHANGELOG.md LICENSE package.json "dist/$folder/"
+          cd dist
+          zip -r "dsh-pdu-controller-v$version.zip" "$folder"
+          unzip -l "dsh-pdu-controller-v$version.zip"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "dist/dsh-pdu-controller-v$version.zip" \
+            --title "dsh-pdu-controller $GITHUB_REF_NAME" \
+            --notes "Extract the zip, then add the extracted folder in DSH Plugins → Add plugin. See README for setup."

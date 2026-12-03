@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Package and bundle validation
+        run: npm run check
+
+      - name: Syntax check
+        run: |
+          node --check index.js
+          node --check client.js
+          for file in lib/*.js scripts/*.mjs; do node --check "$file"; done
+
+      - name: Build release zip
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          folder="dsh-pdu-controller-$version"
+          mkdir -p "dist/$folder"
+          cp -R index.js client.js lib locale images cordis.patch.yml icon.svg \
+            README.md README.zh-CN.md CHANGELOG.md LICENSE package.json "dist/$folder/"
+          cd dist
+          zip -r "dsh-pdu-controller-v$version.zip" "$folder"
+          unzip -l "dsh-pdu-controller-v$version.zip"

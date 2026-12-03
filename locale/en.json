@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PDU power control",
+    "description": "Sign in to a DPDU power distribution unit from the sidebar with its IP address, user name and password; read voltage, current, power, energy and every outlet state, and switch any outlet on, off or restart it. The pdu_power tool gives the agent the same status and control."
+  }
+}

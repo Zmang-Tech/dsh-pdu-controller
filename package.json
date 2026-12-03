@@ -1,0 +1,71 @@
+{
+  "name": "dsh-pdu-controller",
+  "version": "0.1.0",
+  "description": "PDU smart power control for DeepSeek Harness: sign in over IP with a user name and password, read live electrical data, and switch outlets on, off, or restart.",
+  "license": "Apache-2.0",
+  "author": "Zmang-Tech",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/Zmang-Tech/dsh-pdu-controller#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zmang-Tech/dsh-pdu-controller.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zmang-Tech/dsh-pdu-controller/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "pdu",
+    "power",
+    "dpdu",
+    "relay",
+    "terpress"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/validate.mjs",
+    "prepublishOnly": "node scripts/validate.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "images",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
