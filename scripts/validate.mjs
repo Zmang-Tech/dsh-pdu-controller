@@ -28,7 +28,7 @@ function exists(file) {
 const pkg = JSON.parse(read('package.json'))
 
 check('package name', pkg.name === 'dsh-pdu-controller', pkg.name)
-check('version is 0.1.0', pkg.version === '0.1.0', pkg.version)
+check('version is semver', /^\d+\.\d+\.\d+$/.test(pkg.version), pkg.version)
 check('author is Zmang-Tech', pkg.author === 'Zmang-Tech', pkg.author)
 check('license is Apache-2.0', pkg.license === 'Apache-2.0', pkg.license)
 check('type is module', pkg.type === 'module', pkg.type)

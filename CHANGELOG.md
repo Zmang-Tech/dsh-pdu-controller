@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Documented how to install the plugin in DeepSeek Harness from npm, the Add plugin dialog, a Git
+  checkout, and the release ZIP, mirroring the `dsh-gitlab-flow` instructions.
+- Added an upgrade note for the package rename from `dsh-pdu-power` to `dsh-pdu-controller`.
+
 ## 0.1.0
 
 - Initial release of **dsh-pdu-controller**.

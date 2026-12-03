@@ -1,6 +1,6 @@
 {
   "name": "dsh-pdu-controller",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PDU smart power control for DeepSeek Harness: sign in over IP with a user name and password, read live electrical data, and switch outlets on, off, or restart.",
   "license": "Apache-2.0",
   "author": "Zmang-Tech",
