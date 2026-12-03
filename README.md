@@ -42,30 +42,105 @@ pages.
 
 ## Install into DSH
 
+The npm package and bundle row are named **`dsh-pdu-controller`**; the sidebar entry is
+**PDU Smart Power**. The earlier development name `dsh-pdu-power` is retired — remove that bundle
+before installing this one, as described in *Upgrading from dsh-pdu-power* below.
+
 The package is a DSH bundle: `cordis.patch.yml` inserts the `pdu-controller` Host row and the
 `dsh.client` declaration loads `client.js` into the Web GUI.
 
 ### From npm (recommended)
 
-```text
-dsh-pdu-controller
-```
+The package is published as **`dsh-pdu-controller`** on npm:
+<https://www.npmjs.com/package/dsh-pdu-controller>.
 
 1. Open **Plugins → Add plugin**.
-2. Enter the bare package name `dsh-pdu-controller`.
-3. Choose the npm registry in **Install source** and click **Install**.
-4. Wait for activation, then open **PDU Smart Power** in the sidebar.
+2. Enter the bare package name:
 
-From an agent session:
+   ```text
+   dsh-pdu-controller
+   ```
+
+3. Choose the npm registry in **安装源 / Install source**: the default npm registry or the mainland
+   China mirror (`npmmirror`). The package is synced to `registry.npmmirror.com`; if the mirror
+   has not caught up yet, install from the default source first or retry shortly.
+4. Click **安装 / Install** and wait for activation.
+5. The `pdu-controller` row becomes active. Refresh the page once if **PDU Smart Power** is not in
+   the sidebar yet.
+
+From an agent session the same install is:
 
 ```text
 plugin_manager install_bundle target = "dsh-pdu-controller"
 ```
 
-### From the Git repository
+### From the Add plugin dialog (Git repository)
 
-Paste `https://github.com/Zmang-Tech/dsh-pdu-controller` into **Plugins → Add plugin**, or install a
-local checkout with `plugin_manager install_bundle` pointing at its directory.
+DSH's **Plugins → Add plugin** dialog also accepts a Git repository address, which is useful when
+you want the latest source instead of the npm release:
+
+1. Open **Plugins → Add plugin**.
+2. Paste the repository address into **包名或地址 / Package or address**:
+
+   ```text
+   https://github.com/Zmang-Tech/dsh-pdu-controller
+   ```
+
+3. Leave **安装源 / Install source** at the default (or choose the mainland-China mirror). The
+   source only selects the npm registry used for package dependencies; this plugin has no npm
+   dependencies, and a registry mirror does **not** replace GitHub access for the repository itself.
+4. Click **安装 / Install** and wait for the plugin to be downloaded, selected and activated. If DSH
+   asks whether to enable it, confirm; the `pdu-controller` row should be active and the **PDU Smart
+   Power** entry appears in the sidebar after a page refresh.
+
+The same GitHub address works with the agent tool:
+
+```text
+plugin_manager install_bundle target = "https://github.com/Zmang-Tech/dsh-pdu-controller"
+```
+
+If GitHub is unreachable from your network, use npm above, the release ZIP, or a locally cloned
+directory below.
+
+### From a git checkout (recommended for development)
+
+```bash
+git clone https://github.com/Zmang-Tech/dsh-pdu-controller.git
+cd dsh-pdu-controller
+```
+
+Then in DSH open **Plugins → Add plugin** and select the cloned directory, or from an agent session:
+
+```text
+plugin_manager install_bundle target = "<absolute path to the cloned directory>"
+```
+
+The checkout itself is the bundle root (`package.json`, `index.js`, `client.js`). Reload the Web GUI
+after installation.
+
+### From the release zip
+
+Download `dsh-pdu-controller-v<version>.zip` from
+[GitHub Releases](https://github.com/Zmang-Tech/dsh-pdu-controller/releases), unpack it, and add the
+extracted `dsh-pdu-controller-<version>/` folder in **Plugins → Add plugin**. The zip contains the
+runtime files listed in `package.json` and needs no build step.
+
+### Upgrading from `dsh-pdu-power`
+
+The package was renamed from `dsh-pdu-power` to `dsh-pdu-controller`; the old bundle row and the new
+one must not be enabled together.
+
+1. Open **Plugins**, disable or remove the old **`dsh-pdu-power`** bundle.
+2. Install **`dsh-pdu-controller`** using one of the methods above.
+3. Sign in once on the **PDU Smart Power** page. The saved login belongs to the old package name and
+   is not reused, so the address, user name and password must be entered again.
+4. The sidebar label stays **PDU Smart Power**; only the package and bundle row names changed.
+
+### After installation
+
+The plugin row **`pdu-controller`** must be active. Open **PDU Smart Power** in the sidebar, enter
+the device address, user name and password, and click **Connect**. The agent tool `pdu_power` becomes
+available at the same time and shares that connection.
 
 ## Use
 

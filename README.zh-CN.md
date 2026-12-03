@@ -35,19 +35,27 @@
 
 ## 安装到 DSH
 
+npm 包名和 bundle 行名都是 **`dsh-pdu-controller`**，侧边栏入口显示为 **PDU 智能电源**。早期的开发
+名称 `dsh-pdu-power` 已废弃，安装前请先移除旧 bundle，见下方「从 dsh-pdu-power 升级」。
+
 本包是一个 DSH bundle：`cordis.patch.yml` 插入 `pdu-controller` Host 行，`dsh.client` 声明把
 `client.js` 加载进 Web GUI。
 
 ### 从 npm 安装（推荐）
 
-```text
-dsh-pdu-controller
-```
+npm 包地址：<https://www.npmjs.com/package/dsh-pdu-controller>
 
 1. 打开 **插件 → 添加插件**。
-2. 在包名处填写 `dsh-pdu-controller`。
-3. 选择 npm 安装源，点击 **安装**。
-4. 等待激活完成，在左侧边栏打开 **PDU 智能电源**。
+2. 在包名处填写：
+
+   ```text
+   dsh-pdu-controller
+   ```
+
+3. 在 **安装源 / Install source** 中选择 npm 源：默认 npm 官方源，或国内镜像（`npmmirror`）。
+   包会同步到 `registry.npmmirror.com`；若镜像尚未同步，请先用默认源安装或稍后重试。
+4. 点击 **安装 / Install**，等待激活完成。
+5. `pdu-controller` 行变为已启用。若左侧边栏暂时没有 **PDU 智能电源**，刷新一次页面。
 
 在智能体会话中也可以直接安装：
 
@@ -55,10 +63,65 @@ dsh-pdu-controller
 plugin_manager install_bundle target = "dsh-pdu-controller"
 ```
 
-### 从 Git 仓库安装
+### 从「添加插件」对话框安装（Git 仓库）
 
-在 **插件 → 添加插件** 中填入 `https://github.com/Zmang-Tech/dsh-pdu-controller`，或把本地检出目录
-交给 `plugin_manager install_bundle`。
+**插件 → 添加插件** 的输入框也接受 Git 仓库地址，适合想直接用最新源码而不是 npm 版本的情况：
+
+1. 打开 **插件 → 添加插件**。
+2. 在 **包名或地址 / Package or address** 中填入：
+
+   ```text
+   https://github.com/Zmang-Tech/dsh-pdu-controller
+   ```
+
+3. **安装源 / Install source** 保持默认（或选择国内镜像）。安装源只决定依赖使用哪个 npm 源；
+   本插件没有 npm 依赖，镜像**不会**替代访问 GitHub 仓库本身。
+4. 点击 **安装 / Install**，等待下载、选中并激活。若 DSH 询问是否启用，请确认；`pdu-controller`
+   行应处于启用状态，刷新页面后侧边栏出现 **PDU 智能电源**。
+
+同样的 GitHub 地址也可以交给智能体安装：
+
+```text
+plugin_manager install_bundle target = "https://github.com/Zmang-Tech/dsh-pdu-controller"
+```
+
+如果当前网络无法访问 GitHub，请使用上面的 npm、Release ZIP，或下面本地克隆目录的方式。
+
+### 从 git 检出安装（开发推荐）
+
+```bash
+git clone https://github.com/Zmang-Tech/dsh-pdu-controller.git
+cd dsh-pdu-controller
+```
+
+然后在 DSH 的 **插件 → 添加插件** 中选择该目录，或在智能体会话中执行：
+
+```text
+plugin_manager install_bundle target = "<克隆目录的绝对路径>"
+```
+
+克隆目录本身就是 bundle 根目录（含 `package.json`、`index.js`、`client.js`）。安装后刷新一次 Web GUI。
+
+### 从 Release ZIP 安装
+
+从 [GitHub Releases](https://github.com/Zmang-Tech/dsh-pdu-controller/releases) 下载
+`dsh-pdu-controller-v<版本>.zip`，解压后在 **插件 → 添加插件** 中选择解压出的
+`dsh-pdu-controller-<版本>/` 目录。ZIP 已包含 `package.json` 列出的运行文件，无需构建。
+
+### 从 dsh-pdu-power 升级
+
+插件已从 `dsh-pdu-power` 更名为 `dsh-pdu-controller`，新旧 bundle 不要同时启用。
+
+1. 打开 **插件**，停用或移除旧的 **`dsh-pdu-power`** bundle。
+2. 用上面的任一方式安装 **`dsh-pdu-controller`**。
+3. 在 **PDU 智能电源** 页面重新登录一次。旧包里保存的登录信息属于旧包名，不会自动复用，需要重新
+   填写地址、用户名和密码。
+4. 侧边栏显示名仍是 **PDU 智能电源**，只有包名和 bundle 行名变了。
+
+### 安装完成后
+
+插件行 **`pdu-controller`** 应处于启用状态。打开左侧边栏的 **PDU 智能电源**，填写设备地址、用户名
+和密码，点击 **连接**。此时智能体工具 `pdu_power` 也已可用，并与页面共用同一连接。
 
 ## 使用
 
