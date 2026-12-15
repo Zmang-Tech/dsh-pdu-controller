@@ -54,6 +54,14 @@ for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'RE
 const client = read('client.js')
 check('client module id matches package name', client.includes("id: '" + pkg.name + "'"))
 check('client registers the sidebar panel', client.includes("name: 'sidebar.panellist'") && client.includes("name: 'main'"))
+check('primary button label uses the theme-aware foreground token',
+  /\.pdu-btn-primary\s*\{[^}]*color:\s*var\(--dsw-alias-label-primary-foreground/.test(client))
+check('busy spinner follows the button label color',
+  /\.pdu-spin\s*\{[^}]*border:\s*2px solid currentColor/.test(client))
+check('danger busy spinner keeps neutral ink',
+  /\.pdu-btn-danger \.pdu-spin\s*\{[^}]*color:\s*var\(--dsw-alias-label-primary\)/.test(client))
+check('buttons and outlet switches expose a keyboard focus ring',
+  client.includes('.pdu-btn:focus-visible') && client.includes('.pdu-switch:focus-visible'))
 
 const patch = read('cordis.patch.yml')
 check('patch inserts the package row', patch.includes('name: ' + pkg.name))
